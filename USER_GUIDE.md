@@ -1,4 +1,4 @@
-# User Guide — using CNNHANDGESTURE
+# User Guide — AI Media Player
 
 This is a plain-language guide to actually *using* the app once it's installed (see `SETUP.md` for installation). It assumes you already have it running.
 
@@ -14,13 +14,13 @@ It's a video player you control with hand gestures instead of a mouse — but it
 python main.py
 ```
 
-run from the project folder, with the virtual environment activated. A window titled **"Python Video Player"** opens.
+run from the project folder, or double-click `run.bat`. A window titled **"AI Media Player"** opens.
 
 ## 3. The main window
 
-- **Open Files** — pick one or more video files to load into a playlist.
-- **◀ / ▶** — previous / next video.
-- **▶ / ⏸** — play/pause button (click it, or use a gesture — see below).
+- **Open files** — pick one or more video files to load into a playlist.
+- **Previous / Next** — move through the playlist.
+- **Play / Pause** — click it, press Space, or use a gesture (see below). The slider above seeks through the video, and the one on the right sets the volume.
 - **Dropdown (CNN / MediaPipe)** — picks which gesture-recognition system is active. You can switch between them any time, even mid-video.
 - When **MediaPipe** is selected, a second panel appears showing your camera feed with your hand's tracked points drawn on it, plus a small heads-up display in the corner — this is your live feedback for whether a gesture is being recognized.
 

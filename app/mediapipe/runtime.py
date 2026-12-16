@@ -15,6 +15,7 @@ Pipeline (per frame, repeats however the caller drives it):
 
 import time
 
+from app.mediapipe.config.config import MIN_GESTURE_CONFIDENCE
 from app.mediapipe.core.gesture_mapper import GestureMapper
 from app.mediapipe.core.mode_manager import ModeManager
 from app.mediapipe.core.event_manager import EventManager
@@ -82,7 +83,7 @@ def build_app(frame_width, frame_height):
 
 
 def process_frame(app, detector, feature_engineer, classifier, frame, last_hand_seen,
-                   confidence_topk, hand_lost_timeout):
+                   confidence_topk, hand_lost_timeout, *, on_gesture=None):
     """
     Run one frame through the full detect -> classify -> map -> dispatch
     -> draw pipeline. Mutates/returns `frame`; does not display it and
@@ -110,6 +111,8 @@ def process_frame(app, detector, feature_engineer, classifier, frame, last_hand_
         features = feature_engineer.normalize(landmarks)
         gesture_id, confidence = classifier.predict(features)
         topk = classifier.predict_topk(features, k=confidence_topk)
+        if on_gesture is not None and confidence is not None and confidence >= MIN_GESTURE_CONFIDENCE:
+            on_gesture(gesture_id)
     else:
         if (
             not mode_manager.is_idle()

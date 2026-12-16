@@ -20,7 +20,9 @@ executed.
 import datetime
 import re
 import subprocess
+import sys
 import webbrowser
+from urllib.parse import urlsplit
 
 from app.mediapipe.utils.logger import get_logger
 
@@ -29,12 +31,30 @@ log = get_logger(__name__)
 _TOOL_PATTERN = re.compile(r"^TOOL:(?P<name>\w+):(?P<arg>.*)$")
 
 
+# The model picks the argument, so Windows only starts programs from this list.
+WINDOWS_APPS = {
+    "notepad": "notepad.exe",
+    "calculator": "calc.exe",
+    "paint": "mspaint.exe",
+    "file explorer": "explorer.exe",
+}
+
+
 def _open_app(arg):
-    subprocess.run(["open", "-a", arg], check=False)
+    if sys.platform == "win32":
+        program = WINDOWS_APPS.get(arg.lower())
+        if program is None:
+            return f"I can only open {', '.join(WINDOWS_APPS)}."
+        subprocess.Popen([program])
+    else:
+        subprocess.run(["open", "-a", arg], check=False)
     return f"Opening {arg}."
 
 
 def _open_url(arg):
+    # Other schemes, such as file:, can start local programs.
+    if urlsplit(arg).scheme not in ("http", "https"):
+        return "I can only open web addresses."
     webbrowser.open(arg)
     return f"Opening {arg}."
 
@@ -50,7 +70,8 @@ TOOLS = {
 }
 
 TOOL_DESCRIPTIONS = (
-    "TOOL:open_app:<application name> -- opens a macOS application\n"
+    "TOOL:open_app:<application name> -- opens an application"
+    + (f" (one of: {', '.join(WINDOWS_APPS)})" if sys.platform == "win32" else "") + "\n"
     "TOOL:open_url:<url> -- opens a URL in the default browser\n"
     "TOOL:get_time: -- reports the current time"
 )

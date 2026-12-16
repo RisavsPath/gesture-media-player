@@ -12,7 +12,13 @@ from tqdm import tqdm
 
 # Allow running this script directly (`python app/cnn/training/model_train.py`)
 # by putting the repo root on sys.path so the `app` package resolves.
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, PROJECT_ROOT)
+
+# Download LeapGestRecog (see README) so that this folder holds 00, 01, ... 09.
+DATA_DIR = os.path.join(PROJECT_ROOT, "data", "leapGestRecog")
+if not os.path.isdir(DATA_DIR):
+    sys.exit(f"Dataset not found at {DATA_DIR}. See the Training section in README.md.")
 
 from app.cnn import LeapGestureDataset
 from app.cnn.nn import SimpleCNNv2
@@ -54,8 +60,8 @@ train_subjects = ['00', '01', '02', '03', '04', '05', '06', '07']
 test_subjects = ['08', '09']
 
 # Create separate datasets without mixing people
-train_dataset = LeapGestureDataset('/home/sandeep/my_workspace/capsstone_project/leap_gest_recog_img_data', train_subjects)
-test_dataset = LeapGestureDataset('/home/sandeep/my_workspace/capsstone_project/leap_gest_recog_img_data', test_subjects)
+train_dataset = LeapGestureDataset(DATA_DIR, train_subjects)
+test_dataset = LeapGestureDataset(DATA_DIR, test_subjects)
 
 train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
 test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
@@ -111,7 +117,7 @@ for epoch in range(epochs):
 
 print("Training Complete!")
 
-MODEL_PATH = "/home/sandeep/my_workspace/capsstone_project/models/cnn_gesture_model_new.pth"
+MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "cnn_gesture_model_new.pth")
 torch.save(model.state_dict(), MODEL_PATH)
 print(f"Model successfully saved to '{MODEL_PATH}'")
 

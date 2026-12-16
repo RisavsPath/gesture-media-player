@@ -225,3 +225,9 @@ __marimo__/
 media/
 app/mediapipe/assets/saved_drawings/
 app/mediapipe/datasets/
+
+*.bak-*
+logs/
+drawings/
+/project_structure.txt
+/data/

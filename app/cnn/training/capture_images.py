@@ -3,7 +3,8 @@ import os
 import sys
 import time
 
-SAVE_DIR = "/home/sandeep/my_workspace/capsstone_project/image_capture/"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+SAVE_DIR = os.path.join(PROJECT_ROOT, "data", "captured_images")
 MAX_PHOTOS = 200
 CAPTURE_INTERVAL_SEC = 0.6
 window_name = "Gesture Image Capture"
@@ -59,7 +60,6 @@ def main():
 
     if not cap.isOpened():
         print(f"CRITICAL ERROR: Could not open video device at index {camera_index}.")
-        print("Please check if your usbipd connection is still 'Attached'.")
         sys.exit(1)
 
     # Force MJPEG compression format to prevent 'select() timeout' errors over the virtual bridge

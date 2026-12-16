@@ -7,7 +7,8 @@ import numpy as np
 
 # Allow running this script directly (`python app/cnn/training/webcam.py`) by
 # putting the repo root on sys.path so the `app` package resolves.
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, PROJECT_ROOT)
 
 from app.cnn.nn import SimpleCNNv2
 
@@ -17,8 +18,7 @@ CATEGORIES = [
     "Palm", "L-Shape", "Fist", "Fist Moved", "Thumb",
     "Index Finger", "OK Sign", "Palm Moved", "C-Shape", "Down"
 ]
-# MODEL_PATH = "/home/sandeep/my_workspace/capsstone_project/models/simple_cnn_v2_gesture_model.pth"
-MODEL_PATH = "/home/sandeep/my_workspace/capsstone_project/models/cnn_gesture_model_new.pth"
+MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "cnn_gesture_model_new.pth")
 window_name = "WSLg Real-Time Gesture Feed Test"
 
 
@@ -48,7 +48,6 @@ def main():
 
     if not cap.isOpened():
         print(f"CRITICAL ERROR: Could not open video device at index {camera_index}.")
-        print("Please check if your usbipd connection is still 'Attached'.")
         sys.exit(1)
     
     print("Webcam started. Press 'q' to quit.")
